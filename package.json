@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
-    "typecheck": "tsc -b --pretty false"
+    "typecheck": "tsc -b --pretty false",
+    "film": "vite --config film/vite.config.ts",
+    "film:build": "tsc -p film --noEmit && vite build --config film/vite.config.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

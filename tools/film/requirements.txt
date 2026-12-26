@@ -1,0 +1,7 @@
+# Python 3.13. Versions are the ones this film was made with.
+numpy==2.3.4
+scipy==1.17.1
+Pillow>=12
+playwright
+imageio-ffmpeg==0.6.0
+faster-whisper

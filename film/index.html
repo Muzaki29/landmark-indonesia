@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Film kota 3D</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d0f0e; color: #e9e6dc; font: 14px/1.5 Bahnschrift, "Segoe UI", sans-serif; }
+      body { display: grid; grid-template-rows: 1fr auto; }
+      #stage { display: grid; place-items: center; min-height: 0; overflow: hidden; }
+      #view { max-width: 100%; max-height: 100%; aspect-ratio: 9 / 16; background: #000; }
+      #bar { display: flex; gap: 12px; align-items: center; padding: 12px 16px; }
+      #bar input { flex: 1; accent-color: #d8a23a; }
+      #bar button { font: inherit; color: inherit; background: #20342b; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+      #bar button:focus-visible, #bar input:focus-visible { outline: 2px solid #d8a23a; outline-offset: 2px; }
+      body.capture #bar { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><canvas id="view"></canvas></div>
+    <div id="bar"><button id="play" type="button">Putar</button><input id="seek" type="range" min="0" value="0" aria-label="Posisi film" /><span id="clock">Memuat kota…</span></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

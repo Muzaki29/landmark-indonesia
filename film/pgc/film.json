@@ -1,0 +1,36 @@
+{
+  "id": "pgc",
+  "title": "Cililitan",
+  "origin": [-6.2622, 106.8656],
+  "box": [-6.28, 106.848, -6.238, 106.89],
+  "fps": 30,
+  "bpm": 96,
+  "duration": 65,
+  "modelled": {
+    "way/119451617": "Pusat Grosir Cililitan",
+    "way/1225734000": "Halte Cililitan"
+  },
+  "scenes": [
+    { "id": "awan", "start": 0, "clock": "05.40", "see": "Kamera turun menembus awan subuh. Atap genteng dan Ciliwung muncul." },
+    { "id": "jalan", "start": 7.5, "clock": "06.20", "see": "Terbang rendah mengikuti bus di Jalan Raya Bogor menuju PGC." },
+    { "id": "bangun", "start": 15, "clock": "09.00", "see": "Garis bekas terminal menyala, lalu gedung PGC tumbuh lantai demi lantai." },
+    { "id": "jpo", "start": 25, "clock": "11.40", "see": "Menyusuri jembatan penyeberangan dari halte ke pintu PGC." },
+    { "id": "hujan", "start": 35, "clock": "15.20", "see": "Hujan deras. Pengendara motor berteduh di bawah JPO." },
+    { "id": "malam", "start": 45, "clock": "18.45", "see": "Jalan basah, lampu toko, bus terakhir pulang." },
+    { "id": "naik", "start": 52.5, "clock": "19.30", "see": "Kamera naik. Lampu kota terbentang sampai ujung." },
+    { "id": "tutup", "start": 60, "same_shot": true, "clock": "", "see": "Judul, sumber data, dan alamat pembuat." }
+  ],
+  "cuts": [30, 40],
+  "flashes": [35.6, 41.55],
+  "lines": [
+    { "at": 2.1, "text": "Perhatian. Terminal Cililitan sudah lama pindah.", "tone": 1.0 },
+    { "at": 9.2, "text": "Tapi orangnya, masih datang tiap hari.", "tone": 0.75 },
+    { "at": 15.9, "text": "Di bekas terminal itu, berdiri PGC.", "tone": 0.5 },
+    { "at": 20.7, "text": "Dua ribu lebih kios, di bawah satu atap.", "tone": 0.35 },
+    { "at": 26.0, "text": "Ada yang cari baju. Ada yang servis HP.", "tone": 0.2 },
+    { "at": 37.2, "text": "Ada juga yang cuma numpang neduh.", "tone": 0.1 },
+    { "at": 46.2, "text": "Malamnya, semua pulang lewat sini lagi.", "tone": 0.0 },
+    { "at": 54.2, "text": "Cililitan. Dari dulu, tempat orang berangkat.", "tone": 0.0 }
+  ],
+  "voice": { "name": "F3", "speed": 1.0 }
+}
