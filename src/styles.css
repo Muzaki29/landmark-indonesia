@@ -122,6 +122,18 @@ button {
   outline: none;
 }
 
+.landing-game {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.85rem 0;
+  color: var(--cream);
+  font-size: 0.82rem;
+  text-underline-offset: 0.3em;
+}
+
+.landing-game:hover { color: var(--accent); }
+.landing-game:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
 .landing-index {
   position: absolute;
   top: 2.5rem;

@@ -25,6 +25,11 @@ const SECTION_SLUGS: Record<LandmarkSection, Record<Locale, string>> = {
   sources: { id: 'sumber', en: 'sources' },
 }
 
+/** The stamp game is a page of its own, next to the landmark routes. */
+export const GAME_PATHS: Record<Locale, string> = { id: '/id/stempel-tmii', en: '/en/tmii-stamps' }
+
+export const isGamePath = (pathname: string) => Object.values(GAME_PATHS).includes(pathname.replace(/\/+$/, ''))
+
 export interface PublicRoute {
   locale: Locale
   provinceId?: string
@@ -60,7 +65,7 @@ export function parsePublicRoute(pathname: string): PublicRoute {
 }
 
 export const SITEMAP_PATHS = [
-  '/id', '/en', '/id/jelajahi', '/en/explore', '/id/tentang', '/en/about',
+  '/id', '/en', '/id/jelajahi', '/en/explore', '/id/tentang', '/en/about', ...Object.values(GAME_PATHS),
   ...LANDMARK_ROUTES.flatMap((route) => (['id', 'en'] as const).flatMap((locale) => [
     landmarkPath(route.provinceId, locale),
     ...(['history', 'architecture', 'archive', 'sources'] as LandmarkSection[]).map((section) => landmarkPath(route.provinceId, locale, section)),

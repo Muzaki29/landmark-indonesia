@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { ClaimSources, CollectionNavigator, ExploreModes, HelpPanel, HotspotCard, InformationPanel, PrimaryNav, ProvinceNavigator, SectionNavigation, ViewerControls, ViewerToolbar } from './components/ExperiencePanels'
+import { ClaimSources, CollectionNavigator, ExploreModes, HelpPanel, HotspotCard, InformationPanel, LanguageSelector, PrimaryNav, ProvinceNavigator, SectionNavigation, ViewerControls, ViewerToolbar } from './components/ExperiencePanels'
 import { LandmarkExperience } from './components/LandmarkExperience'
 import { InspectionPanel } from './components/InspectionPanel'
 import { GuidedTourPanel } from './components/GuidedTour'
@@ -11,7 +11,7 @@ import { useI18n, type Locale } from './i18n'
 import { experienceReducer, initialExperienceState, landmarkSections, type BlueprintView, type DisplayMode, type ExperiencePanel, type ExploreMode, type LandmarkSection } from './state/experienceState'
 import { readViewerState, viewerSearch } from './state/viewerState'
 import type { ViewerCommand } from './scenes/CameraControls'
-import { parsePublicRoute, publicPath } from './routing'
+import { GAME_PATHS, parsePublicRoute, publicPath } from './routing'
 import { applyPageMetadata, createPageMetadata } from './seo'
 
 export default function App() {
@@ -272,6 +272,7 @@ export default function App() {
           <h1>{t('interactiveHeritage').split('\n').map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</h1>
           <p>{t('landingSummary')}</p>
           <button type="button" onClick={() => { setEntered(true); navigate(null, state.provinceId) }}>{t('exploreIndonesia')} <span aria-hidden="true">→</span></button>
+          <a className="landing-game" href={GAME_PATHS[locale]}>{t('stampGameInvite')}</a>
         </div>
         <footer className="landing-footer"><span>Jakarta</span><span>Yogyakarta</span><span>Sumatera Barat</span></footer>
       </main>
@@ -335,9 +336,4 @@ export default function App() {
       </div>
     </main>
   )
-}
-
-function LanguageSelector({ locale, onLocale, className = '' }: { locale: Locale; onLocale: (locale: Locale) => void; className?: string }) {
-  const { t } = useI18n()
-  return <div className={`locale-switch ${className}`} role="group" aria-label={t('language')}>{(['id', 'en'] as const).map((item) => <button key={item} type="button" aria-pressed={locale === item} onClick={() => onLocale(item)}>{item.toUpperCase()}</button>)}</div>
 }

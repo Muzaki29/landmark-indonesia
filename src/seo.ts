@@ -1,5 +1,6 @@
 import type { Province } from './data/heritage'
-import { landmarkPath, publicPath, type PublicRoute } from './routing'
+import type { Locale } from './i18n'
+import { GAME_PATHS, landmarkPath, publicPath, type PublicRoute } from './routing'
 import type { LandmarkSection } from './state/experienceState'
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://muzaki29.github.io/landmark-indonesia').replace(/\/$/, '')
@@ -48,6 +49,21 @@ export function createPageMetadata(route: PublicRoute, province: Province): Page
     title, description, canonical, image, structuredData,
     alternateId: `${SITE_URL}${publicPath(locale === 'id' ? route : alternateRoute)}`,
     alternateEn: `${SITE_URL}${publicPath(locale === 'en' ? route : alternateRoute)}`,
+  }
+}
+
+export function createGameMetadata(locale: Locale): PageMetadata {
+  const name = locale === 'id' ? 'Paspor Stempel TMII' : 'TMII Stamp Passport'
+  const description = locale === 'id'
+    ? 'Temukan dua belas museum di maket 3D Taman Mini Indonesia Indah, lalu cap paspornya. Permainan gratis di peramban.'
+    : 'Find twelve museums on a 3D model of Taman Mini Indonesia Indah and stamp your passport. A free browser game.'
+  const canonical = `${SITE_URL}${GAME_PATHS[locale]}`
+  const image = `${SITE_URL}/og/tmii-stamps-${locale}.jpg`
+  return {
+    title: `${name} · Indonesia 3D Landmarks`, description, canonical, image,
+    structuredData: { '@context': 'https://schema.org', '@type': 'WebApplication', name, description, url: canonical, image, inLanguage: locale, applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true },
+    alternateId: `${SITE_URL}${GAME_PATHS.id}`,
+    alternateEn: `${SITE_URL}${GAME_PATHS.en}`,
   }
 }
 

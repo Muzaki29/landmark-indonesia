@@ -10,6 +10,14 @@ The current collection contains three province entries:
 
 Landmark content and source status live in `src/data/heritage.ts`. A source marked `verified` may support displayed facts; `further-reading` remains separate and is not treated as evidence.
 
+## TMII stamp game
+
+`/id/stempel-tmii` and `/en/tmii-stamps` hold a small game in `src/stamps/`: find twelve museums on a 3D model of Taman Mini Indonesia Indah by their clues and stamp a passport. It is fan-made, not an official TMII product. Progress stays in the browser.
+
+- The model comes from `src/stamps/park.json`, which `python tools/stamps/build_map.py` makes from an OpenStreetMap extract (© OpenStreetMap contributors, ODbL; the credit is on the first screen).
+- Footprints, roads and water follow the map. Heights are drawn larger than in reality, trees are scattered wherever the map leaves room, the aircraft and locomotive stand at approximate places, and the entrance road in the west is left out.
+- Every museum fact links to its source on the card and in `src/stamps/museums.ts`. The stamps are drawings of our own, not the stamps used at TMII.
+
 ## Development
 
 ```bash

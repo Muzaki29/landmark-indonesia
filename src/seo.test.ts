@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { provinces } from './data/heritage'
-import { createPageMetadata, SITE_URL } from './seo'
+import { createGameMetadata, createPageMetadata, SITE_URL } from './seo'
 
 describe('public metadata', () => {
   it('generates localized canonical, alternate, Open Graph image, and structured data', () => {
@@ -14,5 +14,13 @@ describe('public metadata', () => {
   it('uses landmark-specific metadata', () => {
     const titles = provinces.map((province) => createPageMetadata({ locale: 'en', entered: true, provinceId: province.id, panel: null }, province).title)
     expect(new Set(titles).size).toBe(3)
+  })
+
+  it('describes the stamp game in both languages', () => {
+    const [indonesian, english] = [createGameMetadata('id'), createGameMetadata('en')]
+    expect(indonesian.canonical).toBe(`${SITE_URL}/id/stempel-tmii`)
+    expect(indonesian.alternateEn).toBe(english.canonical)
+    expect(indonesian.title).not.toBe(english.title)
+    expect(english.image).toBe(`${SITE_URL}/og/tmii-stamps-en.jpg`)
   })
 })

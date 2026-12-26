@@ -1,0 +1,258 @@
+/* The stamp game reuses the frame, header, buttons and toolbar of the site; only its own card is new. */
+
+.stamps { height: 100vh; height: 100svh; min-height: 0; background: var(--forest-900); }
+.stamps::after {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(7, 13, 10, 0.9) 0, rgba(7, 13, 10, 0.72) 4.8rem, transparent 8.8rem, transparent 80%, rgba(7, 13, 10, 0.5) 100%);
+}
+.stamps--cover::after {
+  background:
+    linear-gradient(90deg, rgba(7, 13, 10, 0.92) 0%, rgba(7, 13, 10, 0.72) 27%, transparent 56%),
+    linear-gradient(180deg, rgba(7, 13, 10, 0.9) 0, rgba(7, 13, 10, 0.72) 4.8rem, transparent 10rem, transparent 78%, rgba(7, 13, 10, 0.6) 100%);
+}
+.stamps .viewer { z-index: 0; }
+.stamps .brand-header a:first-child { display: block; flex: 0 0 auto; }
+.stamps .brand-header img { display: block; }
+
+.stamps .identity { z-index: 3; }
+/* On phones the site pins its main button to the screen; here it stays with its text. */
+.stamps .explore-cta { position: static; gap: 1.4rem; }
+.stamps .identity h1 { font-size: clamp(4.2rem, 6.3vw, 6.4rem); line-height: 0.8; }
+.stamps .identity h1 span { display: block; }
+
+.stamp-small { max-width: 25rem; margin: 1.1rem 0 0; color: var(--ui-muted); font-size: 0.72rem; line-height: 1.6; }
+.stamps .stamp-small a { color: rgba(242, 234, 217, 0.86); text-underline-offset: 0.2em; }
+
+.stamp-card {
+  position: absolute;
+  bottom: clamp(1.8rem, 3.7vh, 2.6rem);
+  left: clamp(2.8rem, 4.7vw, 5.25rem);
+  z-index: 8;
+  width: clamp(17rem, 36vw, 26rem);
+  max-height: calc(100% - 9rem);
+  padding: 1.5rem 1.6rem 1.4rem;
+  overflow-y: auto;
+  border: 1px solid rgba(209, 162, 82, 0.35);
+  color: var(--paper);
+  background: linear-gradient(145deg, rgba(24, 39, 32, 0.97), rgba(10, 18, 14, 0.97));
+  box-shadow: 0 2rem 6rem rgba(3, 8, 5, 0.52);
+  scrollbar-color: var(--local-accent) rgba(242, 234, 217, 0.08);
+  overscroll-behavior: contain;
+}
+.stamp-card:focus { outline: none; }
+.stamp-card[data-settling='true'] button { pointer-events: none; }
+.stamp-card .eyebrow { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.7rem; font-size: 0.64rem; letter-spacing: 0.14em; }
+.stamp-card .eyebrow span { color: var(--ui-muted); }
+.stamp-card h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 500; line-height: 1.08; text-wrap: balance; }
+.stamp-card .stamp-clue { font-size: 1.55rem; line-height: 1.24; text-wrap: pretty; }
+.stamp-fact { margin: 0.9rem 0 0; color: rgba(242, 234, 217, 0.86); font-size: 0.92rem; line-height: 1.6; }
+.stamp-status { min-height: 2.6em; margin: 0.9rem 0 0; color: rgba(242, 234, 217, 0.78); font-size: 0.84rem; line-height: 1.5; }
+.stamp-status:has(+ .stamp-list) { min-height: 0; }
+.stamp-status:empty { min-height: 0; margin: 0; }
+.stamp-card .stamp-small { margin-top: 0.7rem; }
+
+.stamp-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.stamp-actions button,
+.stamp-pages button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--ui-border-strong);
+  color: var(--paper);
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color var(--ui-transition), color var(--ui-transition), background var(--ui-transition);
+}
+.stamp-actions button:hover:not(:disabled),
+.stamp-pages button:hover:not(:disabled) { border-color: var(--local-accent); color: var(--local-accent); }
+.stamp-actions button[aria-pressed='true'] { border-color: var(--local-accent); color: var(--local-accent); }
+.stamp-actions button:disabled,
+.stamp-pages button:disabled { border-color: var(--ui-border); color: rgba(242, 234, 217, 0.36); cursor: default; }
+.stamp-actions .stamp-next { border-color: rgba(234, 196, 119, 0.62); color: #191910; background: linear-gradient(115deg, #e5bc6a, #bf8535); font-size: 0.61rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.stamp-actions .stamp-next:hover:not(:disabled) { color: #191910; background: linear-gradient(115deg, #efca80, #cc9343); }
+/* Stays in sight when a low screen makes the card scroll. */
+.stamp-card .explore-cta { position: sticky; bottom: 0; width: 100%; }
+
+.stamp-press {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 4.4rem;
+  margin-top: 1.1rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(234, 196, 119, 0.62);
+  color: #191910;
+  background: #d8ac5a;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.stamp-press > span:last-child { z-index: 1; padding-bottom: 0.75rem; }
+/* The marked part of the bar is the time in which the ink is right: 450 to 1250 of 1900 ms. */
+.stamp-press-bar {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.75rem;
+  left: 0.8rem;
+  height: 0.55rem;
+  background: linear-gradient(90deg, rgba(25, 25, 16, 0.2) 23.7%, #12402c 23.7% 65.8%, rgba(25, 25, 16, 0.2) 65.8%);
+}
+.stamp-press-bar i { position: absolute; top: -0.2rem; bottom: -0.2rem; left: 0; width: 0.22rem; background: #fffdf2; box-shadow: 0 0 0 2px #191910; }
+.stamp-press[data-pressing='true'] { background: #c99842; }
+.stamp-press[data-pressing='true'] i { animation: stamp-ink 1900ms linear forwards; }
+@keyframes stamp-ink { to { left: calc(100% - 0.22rem); } }
+/* The site stops all motion on request. This marker tells how long to press, so it keeps moving. */
+@media (prefers-reduced-motion: reduce) {
+  .stamp-press[data-pressing='true'] i { animation-duration: 1900ms !important; }
+}
+
+.stamp-field { display: grid; gap: 0.4rem; margin-top: 1rem; }
+.stamp-field span { color: var(--ui-muted); font-size: 0.7rem; font-weight: 600; }
+.stamp-field input { min-height: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--ui-border); border-radius: 0; color: var(--paper); background: rgba(242, 234, 217, 0.05); font: inherit; font-size: 1rem; transition: border-color var(--ui-transition); }
+.stamp-field input:hover { border-color: var(--ui-border-strong); }
+.stamp-field input::placeholder { color: rgba(242, 234, 217, 0.5); }
+
+.stamp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0.6rem 0 0; padding: 0; background: rgba(242, 234, 217, 0.15); list-style: none; }
+.stamp-list button { width: 100%; height: 100%; min-height: 2.75rem; padding: 0.4rem 0.7rem; border: 0; color: var(--paper); background: var(--forest-800); font-size: 0.78rem; line-height: 1.3; text-align: left; cursor: pointer; }
+.stamp-list button:hover:not(:disabled) { color: var(--local-accent); }
+.stamp-list button:disabled { color: rgba(242, 234, 217, 0.42); cursor: default; }
+.stamp-list small { display: block; font-size: 0.66rem; }
+
+.stamp-pages { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; margin-top: 1rem; }
+.stamp-pages p { margin: 0; font-size: 0.82rem; text-align: center; }
+.stamp-pages button { padding: 0; }
+.stamp-restart { margin: 0.6rem 0 0; color: var(--ui-muted); font-size: 0.76rem; }
+.stamp-restart button { min-height: 2.75rem; padding: 0; margin-right: 1.4rem; border: 0; color: inherit; background: none; font-size: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.stamp-restart button:hover { color: var(--paper); }
+.stamp-restart span { display: block; }
+.stamp-picture { display: block; width: 100%; margin-top: 0.8rem; aspect-ratio: 4 / 5; }
+
+.stamp-tools [data-off='true'] { text-decoration: line-through; }
+
+/* Without 3D the message of the site stands beside the card, or above it on a tall screen. */
+.stamps .viewer-fallback { padding-left: calc(clamp(2.8rem, 4.7vw, 5.25rem) + clamp(17rem, 36vw, 26rem) + 2rem); }
+.stamps .stamp-tools { right: clamp(2.8rem, 4.7vw, 5.25rem); bottom: clamp(1.8rem, 3.7vh, 2.6rem); left: auto; transform: none; }
+
+.stamp-card a:focus-visible,
+.stamp-card button:focus-visible,
+.stamp-card input:focus-visible,
+.stamps .identity a:focus-visible,
+.stamps .brand-header a:focus-visible { outline: 2px solid var(--local-accent); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .stamps .brand-header { padding-bottom: 0.4rem; }
+  .stamps .brand-header a:first-child { order: 1; }
+}
+
+/* A tall screen has the card below the picture; `isTall` in views.ts uses the same border. */
+@media (orientation: portrait) {
+  .stamps--cover::after {
+    background: linear-gradient(180deg, rgba(7, 13, 10, 0.94) 0, rgba(7, 13, 10, 0.76) 18rem, transparent 24rem, transparent 76%, rgba(7, 13, 10, 0.86) 100%);
+  }
+  .stamps .identity { right: 1.35rem; bottom: 1.4rem; display: flex; width: auto; flex-direction: column; }
+  .stamps .identity h1 { max-width: none; font-size: clamp(3.1rem, 15.5vw, 4.1rem); }
+  .stamps .identity .hero-summary { max-width: 21rem; font-size: 1.02rem; }
+  .stamps .identity .explore-cta { margin-top: auto; }
+  .stamps .identity .stamp-small { margin-top: 0.8rem; font-size: 0.68rem; line-height: 1.5; }
+
+  .stamp-card { right: 1.6rem; bottom: 1.6rem; left: 1.6rem; width: auto; max-height: 58%; padding: 1rem 1.05rem 1.05rem; }
+  .stamp-card .explore-cta { margin-top: 1rem; }
+  .stamp-card h2 { font-size: 1.7rem; }
+  .stamp-card .stamp-clue { font-size: 1.28rem; line-height: 1.22; }
+  .stamp-status { margin-top: 0.55rem; font-size: 0.8rem; }
+  .stamp-fact { margin-top: 0.6rem; font-size: 0.86rem; line-height: 1.5; }
+  .stamp-actions { gap: 0.4rem; margin-top: 0.7rem; }
+  .stamp-actions button { flex: 1 1 0; padding: 0.3rem 0.45rem; }
+
+  .stamps:not(.stamps--cover) .viewer-fallback { padding: 7.4rem 4.4rem 0 1.4rem; place-content: start center; }
+  .stamps:not(.stamps--cover) .viewer-fallback > span { display: none; }
+  .stamps--cover .viewer-fallback { padding: 0 1.4rem; }
+
+  .stamps .stamp-tools { top: 6.4rem; right: 1.6rem; bottom: auto; flex-direction: column; }
+  .stamps .stamp-tools button { width: 2.75rem; min-height: 2.75rem; flex: none; padding: 0; border-right: 0; border-bottom: 1px solid rgba(242, 234, 217, 0.12); }
+  .stamps .stamp-tools button:last-child { border-bottom: 0; }
+  .stamps .stamp-tools button strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .stamp-card { right: 0.65rem; bottom: 0.65rem; left: 0.65rem; }
+  .stamps .stamp-tools { top: 5.6rem; right: 0.65rem; }
+}
+
+/* The open list reaches up to the tools of a short phone. The zoom buttons are of no use then: the list covers the model. */
+@media (max-height: 780px) and (orientation: portrait) {
+  .stamps:has(.stamp-list) .stamp-zoom { display: none; }
+}
+
+@media (max-height: 600px) and (orientation: portrait) {
+  .stamps .identity .hero-summary,
+  .stamps .stamp-zoom { display: none; }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .stamps .identity { top: 4.4rem; width: 46vw; }
+  .stamps .identity h1 { font-size: 2.7rem; }
+  .stamps .identity .hero-summary { margin-top: 0.7rem; font-size: 0.95rem; }
+  .stamps .identity .explore-cta { min-height: 2.75rem; margin-top: 0.8rem; }
+  .stamps .identity .stamp-small { margin-top: 0.7rem; font-size: 0.66rem; line-height: 1.45; }
+  .stamp-card { bottom: 0.8rem; max-height: calc(100% - 5.4rem); padding: 0.9rem 1rem; }
+  .stamp-card .eyebrow { margin-bottom: 0.45rem; }
+  .stamp-card h2 { font-size: 1.5rem; }
+  .stamp-card .stamp-clue { font-size: 1.15rem; }
+  .stamp-status { min-height: 0; margin-top: 0.5rem; }
+  .stamp-fact { margin-top: 0.45rem; font-size: 0.8rem; line-height: 1.45; }
+  .stamp-card .stamp-small { margin-top: 0.4rem; }
+  .stamp-card .explore-cta { min-height: 2.75rem; margin-top: 0.7rem; }
+  .stamp-field { margin-top: 0.6rem; }
+  .stamp-actions, .stamp-pages { margin-top: 0.6rem; }
+  .stamps .stamp-tools { bottom: 0.8rem; }
+
+  .stamp-actions button { flex: 1 1 0; padding: 0.3rem 0.45rem; }
+  .stamp-actions .stamp-next { flex-grow: 1.5; }
+
+  /* The card often scrolls here, so what comes next stays in sight, under a line. The shadows cover the text that passes. */
+  .stamp-card { scroll-padding-bottom: 4.6rem; }
+  .stamp-card .explore-cta,
+  .stamp-press,
+  .stamp-status + .stamp-actions,
+  .stamp-field + .stamp-actions {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--forest-900);
+    box-shadow: 0 0.9rem var(--forest-900), 0 -0.4rem var(--forest-900), 0 calc(-0.4rem - 1px) rgba(209, 162, 82, 0.35);
+  }
+  .stamp-press { background-color: #d8ac5a; }
+  .stamp-keys { display: none; }
+}
+
+/* A phone held sideways under the bars of its browser. */
+@media (max-height: 360px) and (orientation: landscape) {
+  .stamps .identity .hero-summary { display: none; }
+}
+
+/* A phone held sideways is too low for the two rows that the header has on narrow screens. */
+@media (max-width: 700px) and (orientation: landscape) {
+  .stamps .brand-header { flex-wrap: nowrap; }
+  .stamps .primary-nav { order: 1; width: auto; max-width: none; flex: 1 1 auto; }
+}
+
+/* Here the card and the five tools do not fit next to each other; pinching still zooms. */
+@media (max-width: 660px) and (orientation: landscape) {
+  .stamps .stamp-zoom { display: none; }
+}
+
+/* The hint about the keyboard is for those who have one. */
+@media (hover: none) {
+  .stamp-keys { display: none; }
+}

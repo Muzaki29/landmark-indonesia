@@ -5,7 +5,7 @@ export type Locale = 'id' | 'en'
 
 const messages = {
   en: {
-    explore: 'Explore', about: 'About', sources: 'Sources', support: 'Support', exploreIndonesia: 'Explore Indonesia', interactiveHeritage: 'Interactive\n3D Heritage',
+    explore: 'Explore', about: 'About', sources: 'Sources', stampGame: 'TMII game', stampGameInvite: 'Hunt for museum stamps at TMII', support: 'Support', exploreIndonesia: 'Explore Indonesia', interactiveHeritage: 'Interactive\n3D Heritage',
     landingSummary: 'Three landmarks. Three provincial stories. One source-backed digital exhibition.', language: 'Language', primary: 'Primary navigation',
     overview: 'Overview', history: 'History', architecture: 'Architecture', timeline: 'Timeline', culturalContext: 'Cultural Context', connectedHeritage: 'Connected Heritage', archive: 'Archive',
     exploreMode: 'Explore', architectureMode: 'Architecture', historyMode: 'History', explorationMode: '3D exploration mode',
@@ -48,7 +48,7 @@ const messages = {
     openOriginalSource: 'Open original source', externalReferenceOnly: 'External reference only', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied', shareUnavailable: 'Unable to share this link',
   },
   id: {
-    explore: 'Jelajahi', about: 'Tentang', sources: 'Sumber', support: 'Dukung', exploreIndonesia: 'Jelajahi Indonesia', interactiveHeritage: 'Warisan 3D\nInteraktif',
+    explore: 'Jelajahi', about: 'Tentang', sources: 'Sumber', stampGame: 'Game TMII', stampGameInvite: 'Berburu stempel museum di TMII', support: 'Dukung', exploreIndonesia: 'Jelajahi Indonesia', interactiveHeritage: 'Warisan 3D\nInteraktif',
     landingSummary: 'Tiga landmark. Tiga cerita daerah. Satu pameran digital berbasis sumber.', language: 'Bahasa', primary: 'Navigasi utama',
     overview: 'Ikhtisar', history: 'Sejarah', architecture: 'Arsitektur', timeline: 'Linimasa', culturalContext: 'Konteks Budaya', connectedHeritage: 'Keterkaitan Warisan', archive: 'Arsip',
     exploreMode: 'Jelajahi', architectureMode: 'Arsitektur', historyMode: 'Sejarah', explorationMode: 'Mode penjelajahan 3D',
@@ -110,8 +110,9 @@ export function resolveLocale(search: string, stored: string | null, pathname = 
 }
 
 function initialLocale() {
-  try { return resolveLocale(window.location.search, window.localStorage.getItem('heritage-locale'), window.location.pathname) }
-  catch { return 'id' as const }
+  const { search, pathname } = window.location
+  try { return resolveLocale(search, window.localStorage.getItem('heritage-locale'), pathname) }
+  catch { return resolveLocale(search, null, pathname) }
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

@@ -13,8 +13,9 @@ import {
 } from '../data/heritage'
 import { landmarkSections, type ExperiencePanel, type ExploreMode, type LandmarkSection } from '../state/experienceState'
 import type { CameraView } from '../data/heritage'
-import { useI18n, type MessageKey } from '../i18n'
+import { useI18n, type Locale, type MessageKey } from '../i18n'
 import { INDONESIA_MAP, projectIndonesiaPoint } from '../utils/mapProjection'
+import { GAME_PATHS, isGamePath } from '../routing'
 
 function relationLabel(value: string, t: (key: MessageKey) => string) {
   const labels: Record<string, MessageKey> = { PLACE: 'place', EVENT: 'event', PERSON: 'person', CULTURAL_CONTEXT: 'culturalContextGroup', FORM: 'form', STRUCTURE: 'structure', MATERIAL: 'material', FUNCTION: 'function', SYMBOLISM: 'symbolism' }
@@ -22,15 +23,21 @@ function relationLabel(value: string, t: (key: MessageKey) => string) {
 }
 
 export function PrimaryNav({ active, onOpen }: { active: ExperiencePanel; onOpen: (panel: Exclude<ExperiencePanel, null>) => void }) {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   return (
     <nav className="primary-nav" aria-label={t('primary')}>
       {([['explore', 'explore'], ['about', 'about'], ['collection-sources', 'sources']] as const).map(([panel, key]) => (
         <button key={panel} type="button" aria-pressed={active === panel} onClick={() => onOpen(panel)}>{t(key)}</button>
       ))}
+      <a href={GAME_PATHS[locale]} aria-current={isGamePath(window.location.pathname) ? 'page' : undefined}>{t('stampGame')}</a>
       <a href="https://saweria.co/muzakiabdullah" target="_blank" rel="noreferrer">{t('support')}<span aria-hidden="true">↗</span></a>
     </nav>
   )
+}
+
+export function LanguageSelector({ locale, onLocale, className = '' }: { locale: Locale; onLocale: (locale: Locale) => void; className?: string }) {
+  const { t } = useI18n()
+  return <div className={`locale-switch ${className}`} role="group" aria-label={t('language')}>{(['id', 'en'] as const).map((item) => <button key={item} type="button" aria-pressed={locale === item} onClick={() => onLocale(item)}>{item.toUpperCase()}</button>)}</div>
 }
 
 export function ExploreModes({ mode, onMode }: { mode: ExploreMode; onMode: (mode: ExploreMode) => void }) {
