@@ -1,0 +1,15 @@
+{
+  "id": "bts-gbk",
+  "title": "Rekayasa lalu lintas konser BTS di GBK",
+  "origin": [-6.2186, 106.8026],
+  "box": [-6.238, 106.784, -6.183, 106.834],
+  "cell": 2,
+  "fps": 30,
+  "modelled": {
+    "relation/9474954": "Stadion Utama Gelora Bung Karno",
+    "way/29203124": "Indonesia Arena",
+    "way/754516403": "Pelataran Indonesia Arena",
+    "relation/10398135": "Stadion Madya Gelora Bung Karno",
+    "relation/20307851": "Lapangan tenis utama"
+  }
+}

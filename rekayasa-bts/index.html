@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rekayasa lalu lintas konser BTS di GBK: peta 3D, CAT tiket, parkir, shuttle</title>
+<meta name="description" content="Peta 3D rekayasa lalu lintas konser BTS WORLD TOUR ARIRANG di GBK, 26, 27, dan 29 Desember 2026. Posisi CAT tiket, plaza masuk, ruas yang diatur, 19 titik parkir, bus shuttle, dan 7 jalur alternatif.">
+<meta name="theme-color" content="#f58220">
+<link rel="canonical" href="https://rekayasalalulintasbtsarirang.landmarkindonesia.web.id/">
+<link rel="alternate" hreflang="id" href="https://rekayasalalulintasbtsarirang.landmarkindonesia.web.id/">
+<link rel="alternate" hreflang="en" href="https://rekayasalalulintasbtsarirang.landmarkindonesia.web.id/en">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rekayasa lalu lintas konser BTS di GBK, dalam peta 3D">
+<meta property="og:description" content="Cek posisi CAT tiket, plaza masuk, parkir, shuttle, dan jalan yang diatur. 26, 27, 29 Desember 2026.">
+<meta property="og:image" content="https://rekayasalalulintasbtsarirang.landmarkindonesia.web.id/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rekayasalalulintasbtsarirang.landmarkindonesia.web.id/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="peta" tabindex="-1"></canvas>
+<div id="penanda"></div>
+<div class="top">
+<header class="plate">
+  <div>
+    <h1><span class="full" id="judul">Rekayasa lalu lintas konser BTS di GBK</span><span class="short" id="pendek">Lalu lintas BTS di GBK</span></h1>
+    <p id="tanggal">26, 27, dan 29 Desember 2026</p>
+  </div>
+  <div class="lang" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-lang="id" aria-pressed="true">ID</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<p id="status" class="status" role="status"></p>
+<div id="kursi" class="seat" hidden></div>
+</div>
+<div class="tools" id="alat"></div>
+<section class="time" id="waktu"></section>
+<aside class="panel" id="panel">
+  <button type="button" class="grip" id="pegangan" aria-expanded="false"><span></span></button>
+  <div class="body" id="isi" role="tabpanel" tabindex="0"></div>
+  <nav class="tabs" id="tab" role="tablist"></nav>
+</aside>
+<aside class="tip" id="dukung" aria-label="Saweria" hidden></aside>
+<p id="kabar" class="toast" role="status" hidden></p>
+<noscript><p class="status">Halaman ini memerlukan JavaScript untuk menampilkan peta. Informasi resmi ada di Instagram @dishubdkijakarta dan @ime_indonesia.</p></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Scripts and server settings run on Linux; map files are not text.
+*.sh text eol=lf
+*.conf text eol=lf
+*.bin binary
