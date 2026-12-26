@@ -85,6 +85,9 @@ export function siteOf(id: MuseumId): { at: Point; reach: number } {
 /** Size of the hint circle, in metres. */
 export const AREA = 165
 
+/** After this many wrong taps on one clue the hint circle appears by itself. */
+export const HELP_AFTER = 3
+
 /** Middle of the hint circle: it holds the museum, but not in its middle. It leans towards the lake, so it stays on the model. */
 export function areaAround(id: MuseumId): Point {
   const random = seeded(MUSEUM_IDS.indexOf(id) * 97 + 5)

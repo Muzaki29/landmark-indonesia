@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://muzaki29.github.io/landmark-indonesia/sitemap.xml
+Sitemap: https://landmarkindonesia.web.id/sitemap.xml

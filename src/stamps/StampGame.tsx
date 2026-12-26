@@ -9,7 +9,7 @@ import { useI18n } from '../i18n'
 import { GAME_PATHS, publicPath } from '../routing'
 import { applyPageMetadata, createGameMetadata } from '../seo'
 import { COPY } from './copy'
-import { formatDistance, inkAfter, judgeTap, loadProgress, NAME_LENGTH, newProgress, nextMuseum, NOTE_LENGTH, saveProgress, skipMuseum, stampCount } from './game'
+import { formatDistance, HELP_AFTER, inkAfter, judgeTap, loadProgress, NAME_LENGTH, newProgress, nextMuseum, NOTE_LENGTH, saveProgress, skipMuseum, stampCount } from './game'
 import type { Point } from './kit'
 import { Loading } from './Loading'
 import { MUSEUM_IDS, MUSEUMS, type MuseumId } from './museums'
@@ -67,6 +67,7 @@ export default function StampGame() {
   const [active, setActive] = useState<MuseumId | null>(() => nextMuseum(progress) ?? null)
   const [side, setSide] = useState(1)
   const [area, setArea] = useState(false)
+  const [misses, setMisses] = useState(0)
   const [listOpen, setListOpen] = useState(false)
   const [tapped, setTapped] = useState<{ at: Point; metres: number } | null>(null)
   const [message, setMessage] = useState('')
@@ -116,6 +117,7 @@ export default function StampGame() {
     const next = nextMuseum(from) ?? null
     setActive(next)
     setArea(false)
+    setMisses(0)
     setTapped(null)
     control.putDown()
     if (next) return go('hunt')
@@ -144,7 +146,11 @@ export default function StampGame() {
     const what = result.kind === 'museum' ? copy.itIs(MUSEUMS[result.id].name[locale]) : result.kind === 'place' ? copy.itIsPlace(result.name) : copy.notThere
     const change = tapped ? result.metres - tapped.metres : 0
     const trend = Math.abs(change) < 25 ? '' : change < 0 ? ` ${copy.warmer}` : ` ${copy.colder}`
-    setMessage(`${what} ${copy.still(formatDistance(result.metres, locale))}${trend}`)
+    // Zoomed in at the wrong end of the park, a distance alone does not tell which way to go.
+    const lost = misses + 1 === HELP_AFTER && !area
+    if (lost) setArea(true)
+    setMisses(misses + 1)
+    setMessage(`${what} ${lost ? copy.areaShown : `${copy.still(formatDistance(result.metres, locale))}${trend}`}`)
     setTapped({ at, metres: result.metres })
   }
 

@@ -27,6 +27,7 @@ const id = {
   notThere: 'Bukan di situ.',
   notThisOne: (name: string) => `Bukan ${name}.`,
   still: (distance: string) => `Museumnya masih sekitar ${distance} lagi.`,
+  areaShown: 'Museumnya ada di dalam lingkaran emas.',
   warmer: 'Makin dekat.',
   colder: 'Makin jauh.',
 
@@ -113,6 +114,7 @@ const en: Copy = {
   notThere: 'Not there.',
   notThisOne: (name) => `It is not ${name}.`,
   still: (distance) => `The museum is still about ${distance} away.`,
+  areaShown: 'The museum is inside the golden circle.',
   warmer: 'Getting closer.',
   colder: 'Further away.',
 

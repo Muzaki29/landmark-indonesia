@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { provinces } from './data/heritage'
+import robots from '../public/robots.txt?raw'
+import sitemap from '../public/sitemap.xml?raw'
+import englishPage from '../en/tmii-stamps/index.html?raw'
+import indonesianPage from '../id/stempel-tmii/index.html?raw'
+import { SITEMAP_PATHS } from './routing'
 import { createGameMetadata, createPageMetadata, SITE_URL } from './seo'
 
 describe('public metadata', () => {
@@ -18,9 +23,22 @@ describe('public metadata', () => {
 
   it('describes the stamp game in both languages', () => {
     const [indonesian, english] = [createGameMetadata('id'), createGameMetadata('en')]
-    expect(indonesian.canonical).toBe(`${SITE_URL}/id/stempel-tmii`)
+    expect(indonesian.canonical).toBe(`${SITE_URL}/id/stempel-tmii/`)
     expect(indonesian.alternateEn).toBe(english.canonical)
     expect(indonesian.title).not.toBe(english.title)
     expect(english.image).toBe(`${SITE_URL}/og/tmii-stamps-en.jpg`)
+  })
+
+  it.each([['id', indonesianPage], ['en', englishPage]] as const)('gives link previews the same texts as the %s game', (locale, page) => {
+    const metadata = createGameMetadata(locale)
+    expect(page).toContain(`<title>${metadata.title}</title>`)
+    for (const text of [metadata.title, metadata.description, metadata.canonical, metadata.image]) expect(page).toContain(`content="${text}"`)
+    expect(page).toContain(`<link rel="canonical" href="${metadata.canonical}" />`)
+    expect(page).toContain(`hreflang="en" href="${metadata.alternateEn}"`)
+  })
+
+  it('tells search engines the address the site is on', () => {
+    expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
+    for (const path of SITEMAP_PATHS) expect(sitemap).toContain(`<loc>${SITE_URL}${path}</loc>`)
   })
 })

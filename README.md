@@ -12,7 +12,7 @@ Landmark content and source status live in `src/data/heritage.ts`. A source mark
 
 ## TMII stamp game
 
-`/id/stempel-tmii` and `/en/tmii-stamps` hold a small game in `src/stamps/`: find twelve museums on a 3D model of Taman Mini Indonesia Indah by their clues and stamp a passport. It is fan-made, not an official TMII product. Progress stays in the browser.
+`/id/stempel-tmii` and `/en/tmii-stamps` hold a small game in `src/stamps/`: find twelve museums on a 3D model of Taman Mini Indonesia Indah by their clues and stamp a passport. It is fan-made, not an official TMII product. Progress stays in the browser. Each address has a small HTML page of its own (`id/stempel-tmii/index.html`, `en/tmii-stamps/index.html`), so that shared links show the game's title and picture.
 
 - The model comes from `src/stamps/park.json`, which `python tools/stamps/build_map.py` makes from an OpenStreetMap extract (© OpenStreetMap contributors, ODbL; the credit is on the first screen).
 - Footprints, roads and water follow the map. Heights are drawn larger than in reality, trees are scattered wherever the map leaves room, the aircraft and locomotive stand at approximate places, and the entrance road in the west is left out.

@@ -3,7 +3,7 @@ import type { Locale } from './i18n'
 import { GAME_PATHS, landmarkPath, publicPath, type PublicRoute } from './routing'
 import type { LandmarkSection } from './state/experienceState'
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://muzaki29.github.io/landmark-indonesia').replace(/\/$/, '')
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://landmarkindonesia.web.id').replace(/\/$/, '')
 
 export interface PageMetadata {
   title: string

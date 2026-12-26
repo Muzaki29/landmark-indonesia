@@ -379,7 +379,7 @@ export function drawPicture(progress: Progress, locale: Locale) {
     pen.restore()
   })
   type(pen, copy.coverFoot, 92, 1268, 34, { font: SERIF, weight: 600 })
-  type(pen, window.location.host + window.location.pathname, 988, 1266, 24, { weight: 600, color: SOFT, align: 'right' })
+  type(pen, window.location.host + window.location.pathname.replace(/\/$/, ''), 988, 1266, 24, { weight: 600, color: SOFT, align: 'right' })
   return canvas
 }
 
