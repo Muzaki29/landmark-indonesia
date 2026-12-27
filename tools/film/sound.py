@@ -7,14 +7,17 @@ Reads   film/<id>/film.json  (scene times, spoken lines)
 Writes  artifacts/film/<id>/voice.json  (word times for the subtitles)
         artifacts/film/<id>/sound.wav   (final mix, 48 kHz stereo)
 
-The music is original, written for this film with sounds modelled on gambang
-kromong. To use your own voice, replace line-1.wav, line-2.wav, ... in
+The music is original. `compose` and `street` below belong to the PGC film, with
+sounds modelled on gambang kromong; a film with its own score has them in
+sound_<id>.py. To use your own voice, replace line-1.wav, line-2.wav, ... in
 artifacts/film/<id>/voice/, delete the line-*.json next to them, and run with --mix.
 """
 
 from __future__ import annotations
 
 import difflib
+import importlib
+import importlib.util
 import json
 import os
 import re
@@ -226,16 +229,16 @@ def airbrake():
     return fade(band(noise(0.9), 1400, 9500) * (np.exp(-t / 0.09) + 0.35 * np.exp(-t / 0.33)), 0.002, 0.05)
 
 
-def murmur(length, voices=26):
-    """Many people talking at once: vowels without words."""
+def murmur(length, voices=26, low=95, high=235, size=1.0):
+    """Many people talking at once: vowels without words. Children speak higher and have smaller heads (`size` above 1)."""
     out = np.zeros((int(length * SR), 2))
     for _ in range(voices):
-        base = rng.uniform(95, 235)
+        base = rng.uniform(low, high)
         t = seconds(length)
         ph = 2 * np.pi * np.cumsum(base * (1 + 0.16 * (wander(length, 2.4) - 0.5))) / SR
         src = sum(np.sin(k * ph) / k for k in range(1, 12)) + 0.25 * noise(length)
         syll = np.clip(wander(length, rng.uniform(4.5, 6.5), -0.6, 1), 0, 1) * np.clip(wander(length, 0.5, -0.7, 1.4), 0, 1)
-        f1, f2 = rng.uniform(380, 720), rng.uniform(1000, 2100)
+        f1, f2 = rng.uniform(380, 720) * size, rng.uniform(1000, 2100) * size
         y = (band(src, f1 * 0.8, f1 * 1.25) + 0.55 * band(src, f2 * 0.86, f2 * 1.16)) * syll
         a = rng.uniform(0.15, 1.4)
         out[:, 0] += y * np.cos(a) * rng.uniform(0.3, 1)
@@ -494,6 +497,25 @@ def plain(word):
     return re.sub(r"[^a-z0-9]", "", word.lower())
 
 
+def spelled(n):
+    """A whole number below ten thousand in Indonesian words."""
+    ones = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
+    if n < 12:
+        return ones[n]
+    if n < 20:
+        return f"{ones[n - 10]} belas"
+    for size, name, single in ((1000, "ribu", "seribu"), (100, "ratus", "seratus"), (10, "puluh", "sepuluh")):
+        if n >= size:
+            head = single if n < 2 * size else f"{spelled(n // size)} {name}"
+            return head + (f" {spelled(n % size)}" if n % size else "")
+
+
+def alike(text, heard):
+    """How much of a line was understood, 0 to 1. Speech recognition writes numbers as digits."""
+    words = lambda t: plain(re.sub(r"\d+", lambda m: spelled(int(m.group())) if len(m.group()) < 5 else m.group(), t))
+    return difflib.SequenceMatcher(None, words(text), words(heard)).ratio()
+
+
 def match_words(text, heard, length):
     """Give every written word a time, using what speech recognition heard where the two agree.
 
@@ -535,15 +557,18 @@ def record(film, folder):
     subprocess.run([python, "-X", "utf8", str(Path(__file__).with_name("speak.py")), str(plan)], check=True)
 
 
+HINT = "Cililitan, PGC, HP, kios, neduh."  # names that speech recognition should expect
+
+
 def listen(film, folder):
     """Transcribe the recordings: word times for the subtitles, and a check that they can be understood."""
     from faster_whisper import WhisperModel
 
     ear = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=5, local_files_only=True)
     for i, line in enumerate(film["lines"], 1):
-        parts, _ = ear.transcribe(decode(folder / f"line-{i}.wav", 16000), language="id", beam_size=3, word_timestamps=True, initial_prompt="Cililitan, PGC, HP, kios, neduh.")
+        parts, _ = ear.transcribe(decode(folder / f"line-{i}.wav", 16000), language="id", beam_size=3, word_timestamps=True, initial_prompt=film.get("hint", HINT))
         words = [(w.word.strip(), w.start, w.end) for part in parts for w in part.words]
-        score = difflib.SequenceMatcher(None, plain(line["text"]), plain("".join(w for w, _, _ in words))).ratio()
+        score = alike(line["text"], " ".join(w for w, _, _ in words))
         (folder / f"line-{i}.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf8")
         print(f"  jelas {score:4.0%}  terdengar: {' '.join(w for w, _, _ in words)}")
 
@@ -573,14 +598,14 @@ def voices(film, folder):
         heard = json.loads(timing.read_text(encoding="utf8")) if timing.exists() else []
         words = match_words(line["text"], [(w, a - lead, b - lead) for w, a, b in heard], tail - lead)
         at = line["at"]
-        bus.add(announcer(x, line["tone"]), at, 1.0)
+        bus.add(announcer(x, line.get("tone", 0.0)), at, 1.0)
         end = at + tail - lead
         lines.append({"from": at, "to": round(end, 3), "words": [{"text": w, "from": round(at + max(a, 0), 3), "to": round(at + b, 3)} for w, a, b in words]})
         if i < len(film["lines"]) and end > film["lines"][i]["at"] - 0.15:
             problems.append(f"baris {i} selesai {end:.2f}, menabrak baris {i + 1}")
         print(f"  {at:5.1f}-{end:5.2f}  {line['text']}")
     space = room(1.1, 5200, 12)
-    far = np.interp(np.arange(len(bus.x)) / SR, [0, 15, 36, 54], [0.42, 0.26, 0.16, 0.12])
+    far = np.interp(np.arange(len(bus.x)) / SR, *film["voice"].get("room", [[0, 15, 36, 54], [0.42, 0.26, 0.16, 0.12]]))
     return (bus.x + reverb(bus.x, space) * far[:, None]).astype("float32"), lines, problems
 
 
@@ -622,6 +647,23 @@ def loudness(path):
     return pick("I:"), pick("Peak:"), pick("LRA:")
 
 
+def bells(film):
+    """The station bell before the first line and at the closing card."""
+    bell = Bus(film["duration"] + 3)
+    bell.add(chime((74, 71, 67)), 0.85, 0.11)
+    bell.add(chime((67, 71, 74), 0.36), film["scenes"][-1]["start"] + 1.9, 0.055)
+    return bell.x + reverb(bell.x, room(2.2, 4200, 21)) * 0.6
+
+
+def score(film):
+    """Music, location sound and bells; the first two come from the film's own file when it has one."""
+    own = f"sound_{film['id']}"
+    if importlib.util.find_spec(own):
+        module = importlib.import_module(own)
+        return module.compose(film), module.street(film), 0.0
+    return compose(film), street(film), bells(film)
+
+
 def build(film_id, keep_voice=False):
     film = json.loads((ROOT / "film" / film_id / "film.json").read_text(encoding="utf8"))
     home = ROOT / "artifacts" / "film" / film_id
@@ -633,14 +675,9 @@ def build(film_id, keep_voice=False):
     talk, lines, problems = voices(film, folder)
     (home / "voice.json").write_text(json.dumps(lines, ensure_ascii=False, indent=1), encoding="utf8")
 
-    music, place = compose(film), street(film)
-    bell = Bus(film["duration"] + 3)
-    bell.add(chime((74, 71, 67)), 0.85, 0.11)
-    bell.add(chime((67, 71, 74), 0.36), film["scenes"][-1]["start"] + 1.9, 0.055)
-    bells = bell.x + reverb(bell.x, room(2.2, 4200, 21)) * 0.6
-
+    music, place, bell = score(film)
     duck = np.clip(follow(talk) / 0.05, 0, 1)[:, None]
-    mix = talk * 1.25 + music * 0.95 * (1 - 0.52 * duck) + place * (1 - 0.42 * duck) + bells
+    mix = talk * 1.25 + music * 0.95 * (1 - 0.52 * duck) + place * (1 - 0.42 * duck) + bell
     n = int(film["duration"] * SR)
     mix = band(mix[:n], 28)
     mix[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))[:, None]
@@ -651,6 +688,9 @@ def build(film_id, keep_voice=False):
         mix *= 10 ** ((-14.3 - now) / 20)
         write_wav(out, limit(mix))
     total, peak, spread = loudness(out)
+    if peak > -1:  # the AAC sound inside a video swings about one decibel higher than this file
+        write_wav(out, limit(mix, 0.86 * 10 ** ((-2.2 - peak) / 20)))
+        total, peak, spread = loudness(out)
     print(f"{out.relative_to(ROOT)}: {total:.1f} LUFS, puncak {peak:.1f} dBTP, rentang {spread:.1f} LU")
     parts = " ".join(f"{s['id']} {level(limit(mix)[int(s['start'] * SR):int((film['scenes'][i + 1]['start'] if i + 1 < len(film['scenes']) else film['duration']) * SR)]):.0f}" for i, s in enumerate(film["scenes"]))
     print("dB per adegan:", parts)

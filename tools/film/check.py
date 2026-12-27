@@ -10,14 +10,13 @@ sound that is too loud or missing, and narration buried under the music.
 
 from __future__ import annotations
 
-import difflib
 import json
 import subprocess
 import sys
 
 import numpy as np
 
-from sound import SR, decode, ffmpeg, level, loudness, plain
+from sound import HINT, SR, alike, decode, ffmpeg, level, loudness
 from studio import FILMS, ROOT
 
 W, H = 72, 128
@@ -98,8 +97,8 @@ def check(film_id, draft=False, listen=False):
         lines = json.loads((FILMS / film_id / "voice.json").read_text(encoding="utf8"))
         for line, want in zip(lines, film["lines"]):
             clip = decode(path, 16000)[int(max(0, line["from"] - 0.3) * 16000): int((line["to"] + 0.4) * 16000)]
-            heard = " ".join(s.text.strip() for s in ear.transcribe(clip, language="id", beam_size=3, initial_prompt="Cililitan, PGC, HP, kios, neduh.")[0])
-            score = difflib.SequenceMatcher(None, plain(want["text"]), plain(heard)).ratio()
+            heard = " ".join(s.text.strip() for s in ear.transcribe(clip, language="id", beam_size=3, initial_prompt=film.get("hint", HINT))[0])
+            score = alike(want["text"], heard)
             print(f"  narasi {score:4.0%}  {heard}")
             if score < 0.8:
                 faults.append((line["from"], f"narasi sulit dipahami: {want['text']}"))

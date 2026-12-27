@@ -1,0 +1,28 @@
+{
+  "note": "Foto permukaan, langit, dan daun yang dipakai film TMII. Semuanya CC0. Diunduh dengan tools/film/fetch_assets.py.",
+  "skies": {
+    "from": "Poly Haven, CC0",
+    "take": { "hdr": "2k", "picture": true },
+    "items": ["kloofendal_48d_partly_cloudy_puresky", "kloppenheim_06_puresky", "qwantani_dusk_2_puresky", "citrus_orchard_puresky"]
+  },
+  "surfaces": {
+    "from": "Poly Haven, CC0",
+    "take": ["Diffuse", "nor_gl", "arm"],
+    "items": {
+      "leafy_grass": "2k", "brown_mud_leaves_01": "1k", "clean_asphalt": "1k", "concrete_pavers": "1k", "granite_tile_03": "1k",
+      "rock_wall_12": "1k", "concrete_wall_008": "1k", "white_plaster_rough_01": "1k", "red_brick": "1k",
+      "clay_roof_tiles_03": "1k", "grey_roof_tiles": "1k", "thatch_roof_angled": "2k", "reed_roof_03": "1k",
+      "dark_wooden_planks": "1k", "weathered_brown_planks": "1k",
+      "bark_brown_02": "1k", "japanese_camphor_bark": "1k", "palm_bark": "1k"
+    }
+  },
+  "leaves": {
+    "from": "ambientCG, CC0",
+    "items": { "LeafSet022": "2K-JPG", "LeafSet024": "2K-JPG", "LeafSet002": "2K-JPG", "LeafSet019": "1K-JPG", "LeafSet023": "1K-JPG", "Foliage008": "2K-JPG", "Foliage006": "2K-JPG" }
+  },
+  "plants": {
+    "from": "Poly Haven, CC0",
+    "take": "1k",
+    "items": ["fern_02", "calathea_orbifolia_01", "anthurium_botany_01", "pachira_aquatica_01", "grass_medium_01", "grass_bermuda_01", "periwinkle_plant"]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "tmii",
+  "title": "Taman Mini",
+  "origin": [-6.3024, 106.8951],
+  "box": [-6.322, 106.875, -6.282, 106.915],
+  "fps": 30,
+  "bpm": 80,
+  "duration": 64.5,
+  "layers": true,
+  "modelled": { "way/496878076": "Istana Anak-Anak Indonesia", "way/197150658": "Menara Pandang Saujana" },
+  "scenes": [
+    { "id": "peta", "start": 0, "clock": "09.10", "see": "Lurus dari atas: peta Indonesia di tengah air, seperti dari satelit. Lalu kabin kereta gantung melintas di atas Kalimantan dan ukuran aslinya ketahuan." },
+    { "id": "pulau", "start": 6, "clock": "09.40", "see": "Terbang rendah menyusuri tepi Sumatra. Dinding batu, rumput, dan riak air sedekat mata." },
+    { "id": "menara", "start": 12, "clock": "17.10", "see": "Dari puncak Menara Saujana, menghadap timur. Sumatra di bawah kaki, Papua dan Istana Anak-Anak di ujung." },
+    { "id": "anjungan", "start": 18, "clock": "10.30", "see": "Tiga anjungan berturut-turut: gonjong Sumatera Barat, atap Batak Toba Sumatera Utara, candi bentar Bali." },
+    { "id": "gantung", "start": 27, "clock": "11.20", "see": "Di dalam kabin kereta gantung, pulau demi pulau lewat di bawah lantai." },
+    { "id": "istana", "start": 33, "clock": "16.10", "see": "Kamera naik dari gerbang Istana Anak-Anak sampai ke pucuk menara emasnya." },
+    { "id": "keong", "start": 39, "clock": "17.20", "see": "Mengitari cangkang Keong Emas yang memantulkan matahari sore." },
+    { "id": "tugu", "start": 45, "clock": "18.05", "see": "Senja di Tugu Api Pancasila: kolam, air mancur kecil, dan lampu sorotnya, dilihat dari arah Sasono Utomo." },
+    { "id": "danau", "start": 51, "clock": "19.30", "see": "Malam. Air mancur menari di antara pulau." },
+    { "id": "naik", "start": 57, "clock": "19.40", "see": "Kamera naik lurus. Lampu di tepi pulau terlihat seperti lampu kota dari luar angkasa." },
+    { "id": "tutup", "start": 60, "same_shot": true, "clock": "", "see": "Judul, sumber data, dan kredit pembuat asli." }
+  ],
+  "cuts": [21, 24],
+  "flashes": [],
+  "lines": [
+    { "at": 0.9, "text": "Mirip foto satelit, kan?" },
+    { "at": 2.62, "text": "Padahal ini danau di Taman Mini." },
+    { "at": 6.5, "text": "Panjangnya lima ratus meter doang." },
+    { "at": 8.78, "text": "Sabang sampai Merauke, jalan kaki tujuh menit." },
+    { "at": 12.42, "text": "Terus naik ke menaranya." },
+    { "at": 14.28, "text": "Sumatra di bawah kaki, Papua jauh di ujung sana." },
+    { "at": 18.55, "text": "Nah, pulaunya memang dikecilin," },
+    { "at": 21.5, "text": "tapi rumah adatnya gede beneran." },
+    { "at": 27.6, "text": "Kalau dari kereta gantung, semua provinsi kelihatan tetanggaan." },
+    { "at": 34.2, "text": "Anak-anak malah punya istana sendiri." },
+    { "at": 39.5, "text": "Ini Keong Emas." },
+    { "at": 41.04, "text": "Umurnya udah empat puluh dua tahun, tapi masih kinclong." },
+    { "at": 45.45, "text": "Tamannya dibuka tahun tujuh puluh lima." },
+    { "at": 48.59, "text": "Mungkin orang tua kamu pernah ke sini." },
+    { "at": 52.1, "text": "Malamnya jangan langsung pulang." },
+    { "at": 54.24, "text": "Air mancurnya joget dulu." },
+    { "at": 57.7, "text": "Kamu terakhir ke sini kapan?" }
+  ],
+  "voice": { "name": "F3", "speed": 1.0, "room": [[0, 64.5], [0.07, 0.07]] },
+  "hint": "Taman Mini, Sumatra, Papua, istana, keong, anjungan.",
+  "park": {
+    "lake": 16135049,
+    "border": 28834489,
+    "open": [
+      {
+        "why": "panggung dan teras rumput di timur danau, terukur dari foto menara pandang",
+        "ring": [[424, 4], [482, 4], [482, 162], [424, 162]]
+      },
+      {
+        "why": "halaman depan Istana Anak",
+        "ring": [[516, -2], [566, -2], [566, 90], [516, 90]]
+      },
+      {
+        "why": "taman bunga dan plaza Keong Emas",
+        "round": [-455, -160, 62]
+      },
+      {
+        "why": "plaza Tugu Api Pancasila dan Sasono Utomo",
+        "ring": [[-700, -18], [-392, -18], [-392, 96], [-700, 96]]
+      },
+      {
+        "why": "plaza menara pandang",
+        "round": [-112, 84, 30]
+      }
+    ],
+    "sight": {
+      "why": "garis puncak pohon dibaca dari foto teater-dan-istana-dari-menara-pandang.jpg, dalam piksel pada lebar 1600",
+      "camera": [-127.2, 85.8, 19.4], "yaw": -3.35, "pitch": -1.6, "fov": 17.49, "size": [1600, 1066],
+      "tops": [[-60,432], [0,430], [40,431], [110,430], [150,424], [200,428], [216,400], [226,374], [240,370], [256,376], [268,400], [280,424], [320,424], [350,420], [362,408], [380,402], [405,401], [420,410], [440,418], [460,409], [480,414], [520,419], [600,424], [640,424], [690,408], [720,398], [740,395], [760,399], [775,418], [840,416], [850,400], [862,386], [880,384], [900,394], [940,396], [955,384], [980,362], [1010,356], [1040,350], [1060,348], [1080,358], [1100,380], [1115,398], [1140,396], [1155,378], [1180,373], [1200,369], [1212,386], [1225,392], [1240,380], [1262,372], [1280,368], [1300,350], [1318,339], [1340,342], [1360,362], [1380,370], [1400,360], [1420,353], [1440,357], [1462,370], [1480,361], [1500,363], [1512,392], [1530,398], [1545,380], [1565,378], [1600,370], [1660,370]],
+      "clear": [
+        { "why": "gerbang utara dan tembok Istana Anak terlihat di atas teater", "x": [640, 722], "y": 482, "to": 730 },
+        { "why": "pohon di depan tembok utara istana", "x": [722, 768], "y": 470, "to": 730 },
+        { "why": "pohon di kiri gerbang", "x": [628, 640], "y": 446, "to": 730 }
+      ]
+    },
+    "land": [-1000, -600, 1240, 600],
+    "levels": [[-1000, 3.2], [-130, 3.2], [250, 4.6], [380, 4.8], [480, 7.0], [1240, 7.0]],
+    "rim": { "deck": 4.5, "height": 1.1, "top": 24, "clear": 11 },
+    "terraces": [
+      {
+        "x": [429, 480],
+        "y": [6, 48],
+        "h": [1.7, 7.3],
+        "steps": 3
+      },
+      {
+        "x": [429, 478],
+        "y": [106, 160],
+        "h": [1.7, 6.3],
+        "steps": 3
+      }
+    ],
+    "pits": [
+      { "why": "lantai di bawah kursi teater", "box": [434, 60, 455, 93], "h": 0.4 }
+    ],
+    "sunlit": [
+      { "why": "foto 26 Juli 2025 pukul 17.14: rumput Sumatra terdekat terkena matahari penuh, jadi pohon di belakang menara lebih rendah daripada garis sinarnya", "box": [-72, 58, 40, 112], "sun": [290.7, 8.3] }
+    ],
+    "worn": [
+      { "why": "tanah merah kering di lereng tepi selatan danau, terlihat di foto", "ring": [[128, -40], [430, -40], [430, 30], [330, 26], [240, 14], [128, 16]], "by": 0.45 },
+      { "why": "lereng teras di selatan teater tampak cokelat merah di foto", "ring": [[428, 5], [482, 5], [482, 48], [428, 48]], "by": 0.55 }
+    ],
+    "paved": [
+      {
+        "why": "plaza menara pandang",
+        "round": [-112, 84, 24]
+      },
+      {
+        "why": "panggung budaya",
+        "ring": [[426, 49], [474, 49], [474, 105], [426, 105]]
+      },
+      {
+        "why": "halaman kemerahan Istana Anak",
+        "ring": [[520, 2], [562, 2], [562, 86], [520, 86]]
+      },
+      {
+        "why": "plaza Tugu Api Pancasila",
+        "round": [-580, 38, 46]
+      },
+      {
+        "why": "teras Sasono Utomo",
+        "ring": [[-536, -2], [-444, -2], [-444, 74], [-536, 74]]
+      },
+      {
+        "why": "plaza Keong Emas",
+        "ring": [[-600, -262], [-500, -262], [-500, -196], [-600, -196]]
+      }
+    ]
+  }
+}

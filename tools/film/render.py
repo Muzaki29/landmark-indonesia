@@ -6,6 +6,10 @@
 
 Pieces that already exist are kept, so running the same command again continues
 where it stopped. Pass --redo after changing a scene.
+
+A film with "layers" in its film.json is drawn without words. Place names,
+subtitles and the closing card are a layer of their own, made again every time;
+after a change of the narration the same command only takes a few minutes.
 """
 
 from __future__ import annotations
@@ -19,9 +23,6 @@ from pathlib import Path
 from sound import SR, ffmpeg
 from studio import ROOT, Studio
 
-PIECE = 75  # frames, one bar of music at 96 bpm
-
-
 def encoder(path, fps):
     return subprocess.Popen([
         ffmpeg(), "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(fps), "-i", "-",
@@ -32,15 +33,16 @@ def encoder(path, fps):
 def render(film_id, width, height, samples, tag, redo=(), first=0, last=None):
     film = json.loads((ROOT / "film" / film_id / "film.json").read_text(encoding="utf8"))
     home, fps = ROOT / "artifacts" / "film" / film_id, film["fps"]
-    total = round(film["duration"] * fps)
-    folder = home / f"pieces-{tag}"
+    total, piece = round(film["duration"] * fps), round(240 / film["bpm"] * fps)  # one bar of music
+    layers = film.get("layers", False)
+    folder = home / (f"gambar-{tag}" if layers else f"pieces-{tag}")
     folder.mkdir(parents=True, exist_ok=True)
     scenes = film["scenes"]
 
     def scene_of(frame):
         return [s["id"] for s in scenes if s["start"] * fps <= frame][-1]
 
-    pieces = list(range(0, total, PIECE))
+    pieces = list(range(0, total, piece))
     todo = [p for p in pieces if first <= p / fps < (last or film["duration"]) and (not (folder / f"{p:05d}.mp4").exists() or scene_of(p) in redo)]
     print(f"{len(pieces) - len(todo)} dari {len(pieces)} potongan sudah ada, {len(todo)} dikerjakan", flush=True)
     if todo:
@@ -50,8 +52,8 @@ def render(film_id, width, height, samples, tag, redo=(), first=0, last=None):
             for p in todo:
                 part = folder / f"{p:05d}.part"
                 video = encoder(part, fps)
-                for frame in range(p, min(p + PIECE, total)):
-                    studio.call("([f, n]) => window.film.then(x => { x.draw(f, n) })", [frame, samples])
+                for frame in range(p, min(p + piece, total)):
+                    studio.call("([f, n, words]) => window.film.then(x => { x.draw(f, n, words) })", [frame, samples, not layers])
                     studio.grab("frame", quality=0.97)
                     video.stdin.write(inbox.pop())
                 video.stdin.close()
@@ -68,18 +70,38 @@ def render(film_id, width, height, samples, tag, redo=(), first=0, last=None):
     if any(not (folder / f"{p:05d}.mp4").exists() for p in pieces):
         print("belum lengkap, video akhir belum digabung")
         return None
-    return join(film, home, folder, pieces, tag)
+    return join(film, home, folder, pieces, tag, write(film, home, width, height, tag) if layers else None)
 
 
-def join(film, home, folder, pieces, tag):
+def write(film, home, width, height, tag):
+    """The layer of words as a video with transparency."""
+    out, inbox = home / f"tulisan-{tag}.mov", []
+    with Studio(film["id"], width, height, lambda _, data: inbox.append(data)) as studio:
+        video = subprocess.Popen([ffmpeg(), "-v", "error", "-y", "-f", "image2pipe", "-c:v", "png", "-framerate", str(film["fps"]), "-i", "-", "-c:v", "copy", "-f", "mov", str(out)], stdin=subprocess.PIPE)
+        for frame in range(round(film["duration"] * film["fps"])):
+            studio.call("f => window.film.then(x => { x.letters(f) })", frame)
+            studio.grab("letters", "image/png")
+            video.stdin.write(inbox.pop())
+        video.stdin.close()
+        if video.wait():
+            raise SystemExit("ffmpeg gagal pada lapisan tulisan")
+    print(f"tulisan: {out.stat().st_size / 1e6:.0f} MB", flush=True)
+    return out
+
+
+def join(film, home, folder, pieces, tag, words=None):
     listing = folder / "list.txt"
     listing.write_text("".join(f"file '{p:05d}.mp4'\n" for p in pieces), encoding="utf8")
     out = home / (f"{film['id']}-draf.mp4" if tag == "draf" else f"{film['id']}.mp4")
     sound = home / "sound.wav"
     quality = ["-crf", "24", "-preset", "veryfast"] if tag == "draf" else ["-crf", "16", "-preset", "slow"]
+    colour = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+    picture = ["-vf", colour]
+    if words:
+        picture = ["-filter_complex", f"[0:v]format=gbrp[a];[a][{1 + sound.exists()}:v]overlay=format=gbrp[b];[b]{colour}[v]", "-map", "[v]", *(["-map", "1:a"] if sound.exists() else [])]
     subprocess.run([
-        ffmpeg(), "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), *(["-i", str(sound)] if sound.exists() else []),
-        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", *quality, "-profile:v", "high",
+        ffmpeg(), "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), *(["-i", str(sound)] if sound.exists() else []), *(["-i", str(words)] if words else []),
+        *picture, "-c:v", "libx264", *quality, "-profile:v", "high",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:a", "aac", "-b:a", "256k", "-ar", str(SR), "-t", str(film["duration"]), "-movflags", "+faststart", str(out),
     ], check=True)

@@ -69,6 +69,12 @@ function player(draw: (frame: number, samples: number) => void, frames: number, 
   show(8)
 }
 
-declare global { interface Window { film: ReturnType<typeof start> } }
-window.film = start()
+declare global { interface Window { film: ReturnType<typeof start> | ReturnType<typeof tmii> } }
+/** The realistic films have a picture engine of their own, so each film loads only its own code. */
+async function tmii() {
+  const film = await (await import('./tmii/film')).open(view, '/data/tmii')
+  if (!capture) player(film.draw, film.frames, film.fps)
+  return film
+}
+window.film = query.get('film') === 'tmii' ? tmii() : start()
 window.film.catch((e: unknown) => { find('#clock').textContent = `Gagal memuat: ${String(e)}` })

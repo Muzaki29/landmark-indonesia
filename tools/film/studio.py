@@ -67,7 +67,7 @@ class Studio:
 
     def __exit__(self, *exc):
         # The pictures are already saved, so a browser that dies while closing is not a failure.
-        for close in (self.browser.close, self.play.stop, self.server.shutdown):
+        for close in (self.browser.close, self.play.stop, self.server.shutdown, self.server.server_close):
             try:
                 close()
             except Exception as error:

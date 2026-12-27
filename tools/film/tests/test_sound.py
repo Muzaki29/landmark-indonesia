@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -6,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import sound  # noqa: E402
+import sound_tmii  # noqa: E402
 
 
 class Words(unittest.TestCase):
@@ -27,6 +29,13 @@ class Words(unittest.TestCase):
         self.assertAlmostEqual(words[-1][2], 3.0)
 
 
+class Heard(unittest.TestCase):
+    def test_digits_count_as_the_words_that_were_spoken(self):
+        self.assertEqual([sound.spelled(n) for n in (0, 11, 15, 42, 75, 100, 500, 1984, 2000)], ["nol", "sebelas", "lima belas", "empat puluh dua", "tujuh puluh lima", "seratus", "lima ratus", "seribu sembilan ratus delapan puluh empat", "dua ribu"])
+        self.assertEqual(sound.alike("umurnya empat puluh dua tahun", "Umurnya 42 tahun."), 1)
+        self.assertLess(sound.alike("Rumahnya, tidak.", "Rumahnya"), 0.8)
+
+
 class Mix(unittest.TestCase):
     def test_limiter_holds_the_peak(self):
         x = np.zeros((sound.SR, 2))
@@ -39,6 +48,16 @@ class Mix(unittest.TestCase):
     def test_every_scene_starts_on_a_chord(self):
         self.assertEqual(len(sound.BARS), 26)
         self.assertTrue(set(sound.BARS) <= set(sound.CHORD))
+
+    def test_the_park_film_keeps_its_scenes_on_the_bars(self):
+        film = json.loads((sound.ROOT / "film" / "tmii" / "film.json").read_text(encoding="utf8"))
+        bar = 240 / film["bpm"]
+        for at in [s["start"] for s in film["scenes"]] + film["cuts"]:
+            self.assertAlmostEqual(at / bar % 1, 0)
+        self.assertGreaterEqual(len(sound_tmii.BARS) * bar, film["duration"])
+        self.assertTrue({c for b in sound_tmii.BARS for c in b.split("/")} <= set(sound_tmii.CHORD))
+        for tune in (sound_tmii.THEME, sound_tmii.SHOW, sound_tmii.FLOAT, sound_tmii.DUSK, sound_tmii.BOX):
+            self.assertAlmostEqual(sum(beats for _, beats in tune), 8)
 
 
 if __name__ == "__main__":
